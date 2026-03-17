@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen: Observación Directa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .exam-container {
+            max-width: 800px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e0e0e0;
+            margin: 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .exam-content {
+            padding: 30px;
+        }
+
+        .question {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .question:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .question-text {
+            font-size: 1.1em;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+            transform: translateX(5px);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            accent-color: #667eea;
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            color: #555;
+            font-size: 0.95em;
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: #e8eeff;
+        }
+
+        .option.correct {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .option.incorrect {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .results {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .results.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .score-text {
+            color: white;
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+
+        .results h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .results p {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+
+        .restart-btn {
+            padding: 12px 30px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .restart-btn:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+
+        .feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .feedback.incorrect {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        @media (max-width: 600px) {
+            .exam-content {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.5em;
+            }
+            
+            .question {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="exam-container">
+        <div class="header">
+            <h1>📋 Examen: Observación Directa</h1>
+            <p>Evaluación de conocimientos sobre técnicas de observación científica</p>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+
+        <div class="exam-content" id="examContent">
+            <form id="examForm">
+                <!-- Pregunta 1 -->
+                <div class="question" data-correct="b">
+                    <div class="question-text">
+                        <span class="question-number">1</span>
+                        ¿Qué es la observación directa en investigación científica?
+                    </div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q1" id="q1a" value="a">
+                            <label for="q1a">a) La recolección de datos a través de encuestas escritas</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q1" id="q1b" value="b">
+                            <label for="q1b">b) El registro de fenómenos mediante la percepción sensorial inmediata</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q1" id="q1c" value="c">
+                            <label for="q1c">c) El análisis estadístico de datos secundarios</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q1" id="q1d" value="d">
+                            <label for="q1d">d) La interpretación de resultados experimentales en laboratorio</label>
+                        </div>
+                    </div>
+                    <div class="feedback" id="feedback1"></div>
+                </div>
+
+                <!-- Pregunta 2 -->
+                <div class="question" data-correct="c">
+                    <div class="question-text">
+                        <span class="question-number">2</span>
+                        ¿Cuál es la principal ventaja de la observación directa sobre otros métodos?
+                    </div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q2" id="q2a" value="a">
+                            <label for="q2a">a) Es más económica que otros métodos</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q2" id="q2b" value="b">
+                            <label for="q2b">b) Permite estudiar grandes poblaciones simultáneamente</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q2" id="q2c" value="c">
+                            <label for="q2c">c) Captura el comportamiento natural sin intermediarios</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q2" id="q2d" value="d">
+                            <label for="q2d">d) Genera datos cuantitativos automáticamente</label>
+                        </div>
+                    </div>
+                    <div class="feedback" id="feedback2"></div>
+                </div>
+
+                <!-- Pregunta 3 -->
+                <div class="question" data-correct="a">
+                    <div class="question-text">
+                        <span class="question-number">3</span>
+                        En la observación participante, el investigador:
+                    </div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q3" id="q3a" value="a">
+                            <label for="q3a">a) Se integra al grupo observado asumiendo un rol dentro de él</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q3" id="q3b" value="b">
+                            <label for="q3b">b) Observa desde fuera sin interactuar con los sujetos</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q3" id="q3c" value="c">
+                            <label for="q3c">c) Utiliza únicamente cámaras y equipos de grabación</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q3" id="q3d" value="d">
+                            <label for="q3d">d) Aplica cuestionarios durante la observación</label>
+                        </div>
+                    </div>
+                    <div class="feedback" id="feedback3"></div>
+                </div>
+
+                <!-- Pregunta 4 -->
+                <div class="question" data-correct="d">
+                    <div class="question-text">
+                        <span class="question-number">4</span>
+                        ¿Qué fenómeno ocurre cuando los sujetos modifican su comportamiento al saber que son observados?
+                    </div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q4" id="q4a" value="a">
+                            <label for="q4a">a) Sesgo de confirmación</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q4" id="q4b" value="b">
+                            <label for="q4b">b) Efecto placebo</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q4" id="q4c" value="c">
+                            <label for="q4c">c) Validez ecológica</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q4" id="q4d" value="d">
+                            <label for="q4d">d) Efecto Hawthorne</label>
+                        </div>
+                    </div>
+                    <div class="feedback" id="feedback4"></div>
+                </div>
+
+                <!-- Pregunta 5 -->
+                <div class="question" data-correct="b">
+                    <div class="question-text">
+                        <span class="question-number">5</span>
+                        La observación estructurada se caracteriza por:
+                    </div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q5" id="q5a" value="a">
+                            <label for="q5a">a) Ser flexible y adaptarse a situaciones imprevistas</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q5" id="q5b" value="b">
+                            <label for="q5b">b) Utilizar categorías predefinidas y sistemas de registro estandarizados</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q5" id="q5c" value="c">
+                            <label for="q5c">c) Depender enteramente de la intuición del observador</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q5" id="q5d" value="d">
+                            <label for="q5d">d) No requerir preparación previa del investigador</label>
+                        </div>
+                    </div>
+                    <div class="feedback" id="feedback5"></div>
+                </div>
+
+                <!-- Pregunta 6 -->
+                <div class="question" data-correct="c">
+                    <div class="question-text">
+                        <span class="question-number">6</span>
+                        ¿Cuál es un ejemplo de registro continuo en observación directa?
+                    </div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q6" id="q6a" value="a">
+                            <label for="q6a">a) Contar cuántas veces ocurre un comportamiento específico</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q6" id="q6b" value="b">
+                            <label for="q6b">b) Anotar solo comportamientos predeterminados en intervalos de tiempo</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q6" id="q6c" value="c">
+                            <label for="q6c">c) Documentar todos los comportamientos observados durante toda la sesión</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q6" id="q6d" value="d">
+                            <label for="q6d">d) Calcular el porcentaje de tiempo dedicado a una actividad</label>
+                        </div>
+                    </div>
+                    <div class="feedback" id="feedback6"></div>
+                </div>
+
+                <!-- Pregunta 7 -->
+                <div class="question" data-correct="a">
+                    <div class="question-text">
+                        <span class="question-number">7</span>
+                        La confiabilidad inter-observadores se refiere a:
+                    </div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q7" id="q7a" value="a">
+                            <label for="q7a">a) El grado de acuerdo entre dos o más observadores independientes</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q7" id="q7b" value="b">
+                            <label for="q7b">b) La capacidad del método para medir lo que pretende medir</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q7" id="q7c" value="c">
+                            <label for="q7c">c) La consistencia de los resultados en diferentes momentos</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q7" id="q7d" value="d">
+                            <label for="q7d">d) La representatividad de la muestra observada</label>
+                        </div>
+                    </div>
+                    <div class="feedback" id="feedback7"></div>
+                </div>
+
+                <!-- Pregunta 8 -->
+                <div class="question" data-correct="d">
+                    <div class="question-text">
+                        <span class="question-number">8</span>
+                        ¿Cuándo es más apropiado utilizar la observación no participante oculta?
+                    </div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q8" id="q8a" value="a">
+                            <label for="q8a">a) Cuando se busca obtener el consentimiento informado de todos los participantes</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q8" id="q8b" value="b">
+                            <label for="q8b">b) Cuando el investigador quiere influir activamente en el comportamiento observado</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q8" id="q8c" value="c">
+                            <label for="q8c">c) Cuando se estudian comportamientos que solo ocurren en presencia del investigador</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q8" id="q8d" value="d">
+                            <label for="q8d">d) Cuando se investiga comportamiento natural que podría alterarse al saberse observado</label>
+                        </div>
+                    </div>
+                    <div class="feedback" id="feedback8"></div>
+                </div>
+
+                <!-- Pregunta 9 -->
+                <div class="question" data-correct="b">
+                    <div class="question-text">
+                        <span class="question-number">9</span>
+                        El muestreo de intervalos temporales consiste en:
+                    </div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q9" id="q9a" value="a">
+                            <label for="q9a">a) Observar continuamente durante toda la duración del estudio</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q9" id="q9b" value="b">
+                            <label for="q9b">b) Registrar comportamientos solo en períodos de tiempo específicos predefinidos</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q9" id="q9c" value="c">
+                            <label for="q9c">c) Seleccionar participantes al azar para observarlos</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q9" id="q9d" value="d">
+                            <label for="q9d">d) Dividir la observación en diferentes ubicaciones físicas</label>
+                        </div>
+                    </div>
+                    <div class="feedback" id="feedback9"></div>
+                </div>
+
+                <!-- Pregunta 10 -->
+                <div class="question" data-correct="c">
+                    <div class="question-text">
+                        <span class="question-number">10</span>
+                        ¿Qué elemento es fundamental para garantizar la validez en la observación directa?
+                    </div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q10" id="q10a" value="a">
+                            <label for="q10a">a) Utilizar la mayor cantidad posible de observadores</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q10" id="q10b" value="b">
+                            <label for="q10b">b) Realizar la observación en el menor tiempo posible</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q10" id="q10c" value="c">
+                            <label for="q10c">c) Definir claramente las categorías de comportamiento antes de la observación</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q10" id="q10d" value="d">
+                            <label for="q10d">d) Evitar el uso de cualquier instrumento de registro</label>
+                        </div>
+                    </div>
+                    <div class="feedback" id="feedback10"></div>
+                </div>
+
+                <button type="submit" class="submit-btn">📊 Calificar Examen</button>
+            </form>
+        </div>
+
+        <div class="results" id="results">
+            <div class="score-circle">
+                <div class="score-text" id="scoreText">0/10</div>
+            </div>
+            <h2 id="resultTitle">Resultados</h2>
+            <p id="resultMessage"></p>
+            <button class="restart-btn" onclick="restartExam()">🔄 Intentar de Nuevo</button>
+        </div>
+    </div>
+
+    <script>
+        // Agregar interactividad a las opciones
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                const radio = this.querySelector('input[type="radio"]');
+                radio.checked = true;
+                
+                // Remover selección previa en el mismo grupo
+                const name = radio.name;
+                document.querySelectorAll(input[name="${name}"]).forEach(r => {
+                    r.closest('.option').classList.remove('selected');
+                });
+                
+                // Agregar selección actual
+                this.classList.add('selected');
+                
+                // Actualizar barra de progreso
+                updateProgress();
+            });
+        });
+
+        function updateProgress() {
+            const totalQuestions = 10;
+            const answered = document.querySelectorAll('input[type="radio"]:checked').length;
+            const percentage = (answered / totalQuestions) * 100;
+            document.getElementById('progressBar').style.width = percentage + '%';
+        }
+
+        document.getElementById('examForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            let correct = 0;
+            const questions = document.querySelectorAll('.question');
+            
+            questions.forEach((question, index) => {
+                const correctAnswer = question.getAttribute('data-correct');
+                const selected = question.querySelector('input[type="radio"]:checked');
+                const feedback = question.querySelector('.feedback');
+                const options = question.querySelectorAll('.option');
+                
+                // Resetear clases
+                options.forEach(opt => {
+                    opt.classList.remove('correct', 'incorrect');
+                });
+                
+                if (selected) {
+                    const selectedValue = selected.value;
+                    const selectedOption = selected.closest('.option');
+                    
+                    if (selectedValue === correctAnswer) {
+                        correct++;
+                        selectedOption.classList.add('correct');
+                        feedback.textContent = '✅ ¡Correcto!';
+                        feedback.className = 'feedback show correct';
+                    } else {
+                        selectedOption.classList.add('incorrect');
+                        // Mostrar la correcta
+                        options.forEach(opt => {
+                            if (opt.querySelector('input').value === correctAnswer) {
+                                opt.classList.add('correct');
+                            }
+                        });
+                        feedback.textContent = '❌ Incorrecto. La respuesta correcta está marcada en verde.';
+                        feedback.className = 'feedback show incorrect';
+                    }
+                } else {
+                    // Mostrar la correcta si no respondió
+                    options.forEach(opt => {
+                        if (opt.querySelector('input').value === correctAnswer) {
+                            opt.classList.add('correct');
+                        }
+                    });
+                    feedback.textContent = '⚠️ No respondiste. La respuesta correcta está marcada en verde.';
+                    feedback.className = 'feedback show incorrect';
+                }
+            });
+            
+            // Mostrar resultados
+            const scoreText = document.getElementById('scoreText');
+            const resultTitle = document.getElementById('resultTitle');
+            const resultMessage = document.getElementById('resultMessage');
+            const results = document.getElementById('results');
+            const examContent = document.getElementById('examContent');
+            
+            scoreText.textContent = ${correct}/10';'.
+            
+            if (correct >= 9) {
+                resultTitle.textContent = '🎉 ¡Excelente!';
+                resultMessage.textContent = 'Dominas perfectamente los conceptos de observación directa.';
+            } else if (correct >= 7) {
+                resultTitle.textContent = '👍 ¡Bien hecho!';
+                resultMessage.textContent = 'Tienes buenos conocimientos, pero hay áreas por mejorar.';
+            } else if (correct >= 5) {
+                resultTitle.textContent = '📚 Necesitas practicar más';
+                resultMessage.textContent = 'Repasa los conceptos fundamentales de observación directa.';
+            } else {
+                resultTitle.textContent = '💪 Sigue estudiando';
+                resultMessage.textContent = 'Te recomendamos revisar el material sobre observación directa.';
+            }
+            
+            // Ocultar formulario y mostrar resultados
+            examContent.style.display = 'none';
+            results.classList.add('show');
+            
+            // Scroll a resultados
+            results.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        function restartExam() {
+            // Resetear formulario
+            document.getElementById('examForm').reset();
+            
+            // Limpiar clases
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected', 'correct', 'incorrect');
+            });
+            
+            document.querySelectorAll('.feedback').forEach(fb => {
+                fb.classList.remove('show');
+            });
+            
+            // Resetear barra de progreso
+            document.getElementById('progressBar').style.width = '0%';
+            
+            // Mostrar formulario y ocultar resultados
+            document.getElementById('examContent').style.display = 'block';
+            document.getElementById('results').classList.remove('show');
+            
+            // Scroll arriba
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
